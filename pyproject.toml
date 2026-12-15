@@ -1,0 +1,27 @@
+[project]
+name = "docutrace"
+version = "0.1.0"
+description = "Answers procurement payment-terms questions with cited evidence from a deduplicated document feed."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi==0.168.1",
+    "uvicorn[standard]==0.57.0",
+    "sqlalchemy==2.1.10",
+    "psycopg[binary]==3.3.10",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+    "pyjwt==2.15.1",
+    "httpx==0.29.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+]
+
+# An application, not a library: uv installs the dependencies, not the project itself.
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
