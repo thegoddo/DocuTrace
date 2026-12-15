@@ -5,12 +5,13 @@ from fastapi.responses import JSONResponse
 from sqlalchemy import text
 
 from app.db import get_engine
-from app.routers import auth
+from app.routers import auth, events
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
 
 app = FastAPI(title="DocuTrace", version="0.1.0")
 app.include_router(auth.router)
+app.include_router(events.router)
 
 
 @app.get("/healthz")
