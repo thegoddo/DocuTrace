@@ -9,7 +9,7 @@ It is built to **not answer confidently when it shouldn't**: stale revisions nev
 | Stack | Python 3.12 · FastAPI · SQLAlchemy 2 (ORM) · psycopg 3 · PyJWT · uv |
 | Database | Neon Postgres (deployed) · local Postgres 17 container (development and tests) |
 | Schema | Versioned plain-SQL migrations in [`migrations/`](migrations) |
-| Hosting | Docker image on Render ([`render.yaml`](render.yaml)), next to Neon in `ap-southeast-1` |
+| Hosting | Docker image on Render ([`render.yaml`](render.yaml)), next to Neon in `ap-southeast-1`: **https://docutrace-758n.onrender.com** |
 | Operations | [`docs/OPERATIONS.md`](docs/OPERATIONS.md) |
 | Evidence | [`docs/evidence/`](docs/evidence): test run, migration rehearsal, smoke check |
 
@@ -243,7 +243,7 @@ The script creates `rehearsal-<timestamp>` from `production`, records the schema
 uv run python -m scripts.smoke --base-url https://<service>.onrender.com
 ```
 
-The smoke check is **read-only**. It proves the process is up, Neon is reachable and migrated (`/readyz` reports the schema version read from Neon), login works, real rows come back through `/answers` (Wren Plastics → net 75 for Finance), conflicts are reported, Wren is hidden from Operations, and readers cannot ingest. Output is saved in [`docs/evidence/`](docs/evidence).
+The smoke check is **read-only**. It proves the process is up, Neon is reachable and migrated (`/readyz` reports the schema version read from Neon), login works, real rows come back through `/answers` (Wren Plastics → net 75 for Finance), conflicts are reported, Wren is hidden from Operations, and readers cannot ingest. The run against the live service, plus a fixture replay (11 × `retry` and the intentional `409`) and answers for every role, is in [`docs/evidence/smoke-check.txt`](docs/evidence/smoke-check.txt).
 
 The [`Dockerfile`](Dockerfile) installs exactly what `uv.lock` pins (`uv sync --frozen --no-dev`), runs as a non-root user and listens on `$PORT`. Secrets come only from the environment.
 
@@ -303,7 +303,7 @@ uv run python -m scripts.replay --base-url $URL
 uv run python -m scripts.smoke  --base-url $URL
 ```
 
-**Demo access:** the hosted URL and the demo secrets file are shared privately, never in this repository. Secrets are rotated after review with `scripts.create_credentials`.
+**Demo access:** the service is live at **https://docutrace-758n.onrender.com** (`/healthz` and `/readyz` are open; everything else needs a login). The demo secrets file is shared privately, never in this repository, and the secrets are rotated after review with `scripts.create_credentials`.
 
 **If the hosted demo is offline:** the free Render instance sleeps after inactivity, so first allow about a minute for a cold start. If it is really down:
 

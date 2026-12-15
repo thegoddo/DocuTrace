@@ -1,0 +1,32 @@
+# Smoke check 2026-12-15T16:48Z against https://docutrace-758n.onrender.com (Render, Singapore) backed by Neon
+PASS  process is up (/healthz)                   HTTP 200 in 0.4s
+PASS  database reachable + migrated (/readyz)    HTTP 200 {'status': 'ready', 'schema_version': '003_events_document_index'}
+PASS  reader login (/auth/token)                 JWT issued
+PASS  reads Neon rows: Wren Plastics (finance)   HTTP 200 status=answered net_days=75 citations=[('terms-05', 2)]
+PASS  knows when not to answer: Kite (finance)   HTTP 200 status=conflicting_evidence
+PASS  role isolation: Wren hidden from operations HTTP 200 status=insufficient_evidence
+PASS  readers cannot ingest                      HTTP 403
+smoke check: OK
+
+# Fixture replay against the hosted service (data already ingested -> idempotent)
+line   1  alder_feed  evt-001   terms-01  rev 1   -> HTTP 200 retry
+line   2  birch_feed  evt-001   terms-01  rev 1   -> HTTP 200 retry
+line   3  alder_feed  evt-002   terms-01  rev 3   -> HTTP 200 retry
+line   4  alder_feed  evt-003   terms-01  rev 2   -> HTTP 200 retry
+line   5  alder_feed  evt-002   terms-01  rev 3   -> HTTP 200 retry
+line   6  alder_feed  evt-004   terms-01  rev 2   -> HTTP 200 retry
+line   7  alder_feed  evt-005   terms-02  rev 1   -> HTTP 200 retry
+line   8  alder_feed  evt-006   terms-03  rev 4   -> HTTP 200 retry
+line   9  alder_feed  evt-007   terms-03  rev 3   -> HTTP 200 retry
+line  10  alder_feed  evt-008   terms-04  rev 1   -> HTTP 200 retry
+line  11  alder_feed  evt-009   terms-05  rev 2   -> HTTP 200 retry
+line  12  alder_feed  evt-010   terms-01  rev 2   -> HTTP 409 conflict
+summary: 200 retry: 11, 409 conflict: 1
+
+# Answers from the hosted service
+-- alder_operations_reader / Kite Bearings: HTTP 200{ "status": "answered", "net_days": 30, "citations": [ { "document_id": "terms-02", "revision": 1, "line": "Payment terms: net 30 days." } ]}
+-- alder_finance_reader / Kite Bearings: HTTP 200{ "status": "conflicting_evidence", "net_days": null, "citations": [ { "document_id": "terms-01", "revision": 3, "line": "Payment terms: net 45 days." }, { "document_id": "terms-02", "revision": 1, "line": "Payment terms: net 30 days." } ]}
+-- birch_operations_reader / Kite Bearings: HTTP 200{ "status": "answered", "net_days": 90, "citations": [ { "document_id": "terms-01", "revision": 1, "line": "Payment terms: net 90 days." } ]}
+-- alder_finance_reader / Finch Metals: HTTP 200{ "status": "insufficient_evidence", "net_days": null, "citations": []}
+-- alder_operations_reader / Wren Plastics: HTTP 200{ "status": "insufficient_evidence", "net_days": null, "citations": []}
+-- alder_finance_reader / Wren Plastics: HTTP 200{ "status": "answered", "net_days": 75, "citations": [ { "document_id": "terms-05", "revision": 2, "line": "Payment terms: net 75 days." } ]}
