@@ -1,0 +1,776 @@
+# Test run 2026-12-15T16:24Z against local Postgres 17 (podman), real connections
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\RITS\Documents\DocuTrace\.venv\Scripts\python.exe
+rootdir: C:\Users\RITS\Documents\DocuTrace
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 68 items
+tests/test_answers.py::test_fixture_replay_statuses 2026-12-15 21:54:13,324 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:13,324 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:13,403 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-001 document_id=terms-01 revision=1 status=applied http=200
+2026-12-15 21:54:13,403 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:13,427 INFO docutrace.auth login ok identity=birch_feed company=birch role=feed
+2026-12-15 21:54:13,430 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:13,467 INFO docutrace.events ingest company=birch feed=birch_feed event_id=evt-001 document_id=terms-01 revision=1 status=applied http=200
+2026-12-15 21:54:13,475 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:13,512 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-002 document_id=terms-01 revision=3 status=applied http=200
+2026-12-15 21:54:13,512 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:13,562 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-003 document_id=terms-01 revision=2 status=stale http=200
+2026-12-15 21:54:13,562 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:13,581 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-002 document_id=terms-01 revision=3 status=retry http=200
+2026-12-15 21:54:13,581 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:13,611 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-004 document_id=terms-01 revision=2 status=duplicate_revision http=200
+2026-12-15 21:54:13,627 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:13,673 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-005 document_id=terms-02 revision=1 status=applied http=200
+2026-12-15 21:54:13,677 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:13,720 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-006 document_id=terms-03 revision=4 status=applied http=200
+2026-12-15 21:54:13,720 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:13,784 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-007 document_id=terms-03 revision=3 status=stale http=200
+2026-12-15 21:54:13,786 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:13,957 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-008 document_id=terms-04 revision=1 status=applied http=200
+2026-12-15 21:54:13,957 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:14,030 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-009 document_id=terms-05 revision=2 status=applied http=200
+2026-12-15 21:54:14,030 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:14,073 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-010 document_id=terms-01 revision=2 status=conflict http=409
+2026-12-15 21:54:14,073 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 409 Conflict"
+PASSED
+tests/test_answers.py::test_operations_reader_never_falls_back_to_older_visible_revision 2026-12-15 21:54:14,134 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:14,136 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:14,188 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-001 document_id=terms-01 revision=1 status=applied http=200
+2026-12-15 21:54:14,188 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:14,222 INFO docutrace.auth login ok identity=birch_feed company=birch role=feed
+2026-12-15 21:54:14,225 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:14,273 INFO docutrace.events ingest company=birch feed=birch_feed event_id=evt-001 document_id=terms-01 revision=1 status=applied http=200
+2026-12-15 21:54:14,277 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:14,331 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-002 document_id=terms-01 revision=3 status=applied http=200
+2026-12-15 21:54:14,334 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:14,383 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-003 document_id=terms-01 revision=2 status=stale http=200
+2026-12-15 21:54:14,385 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:14,416 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-002 document_id=terms-01 revision=3 status=retry http=200
+2026-12-15 21:54:14,416 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:14,469 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-004 document_id=terms-01 revision=2 status=duplicate_revision http=200
+2026-12-15 21:54:14,472 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:14,524 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-005 document_id=terms-02 revision=1 status=applied http=200
+2026-12-15 21:54:14,524 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:14,579 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-006 document_id=terms-03 revision=4 status=applied http=200
+2026-12-15 21:54:14,582 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:14,628 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-007 document_id=terms-03 revision=3 status=stale http=200
+2026-12-15 21:54:14,629 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:14,682 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-008 document_id=terms-04 revision=1 status=applied http=200
+2026-12-15 21:54:14,683 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:14,731 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-009 document_id=terms-05 revision=2 status=applied http=200
+2026-12-15 21:54:14,735 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:14,779 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-010 document_id=terms-01 revision=2 status=conflict http=409
+2026-12-15 21:54:14,781 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 409 Conflict"
+2026-12-15 21:54:14,803 INFO docutrace.auth login ok identity=alder_operations_reader company=alder role=operations_reader
+2026-12-15 21:54:14,805 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:14,851 INFO docutrace.answers answer company=alder reader=alder_operations_reader status=answered citations=1
+2026-12-15 21:54:14,851 INFO httpx HTTP Request: POST http://testserver/answers "HTTP/1.1 200 OK"
+PASSED
+tests/test_answers.py::test_finance_sees_conflict_between_different_documents 2026-12-15 21:54:14,923 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:14,925 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:14,982 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-001 document_id=terms-01 revision=1 status=applied http=200
+2026-12-15 21:54:14,988 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:15,013 INFO docutrace.auth login ok identity=birch_feed company=birch role=feed
+2026-12-15 21:54:15,013 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:15,075 INFO docutrace.events ingest company=birch feed=birch_feed event_id=evt-001 document_id=terms-01 revision=1 status=applied http=200
+2026-12-15 21:54:15,075 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:15,130 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-002 document_id=terms-01 revision=3 status=applied http=200
+2026-12-15 21:54:15,132 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:15,188 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-003 document_id=terms-01 revision=2 status=stale http=200
+2026-12-15 21:54:15,188 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:15,221 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-002 document_id=terms-01 revision=3 status=retry http=200
+2026-12-15 21:54:15,229 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:15,270 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-004 document_id=terms-01 revision=2 status=duplicate_revision http=200
+2026-12-15 21:54:15,270 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:15,335 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-005 document_id=terms-02 revision=1 status=applied http=200
+2026-12-15 21:54:15,338 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:15,396 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-006 document_id=terms-03 revision=4 status=applied http=200
+2026-12-15 21:54:15,396 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:15,449 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-007 document_id=terms-03 revision=3 status=stale http=200
+2026-12-15 21:54:15,452 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:15,509 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-008 document_id=terms-04 revision=1 status=applied http=200
+2026-12-15 21:54:15,515 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:15,574 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-009 document_id=terms-05 revision=2 status=applied http=200
+2026-12-15 21:54:15,574 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:15,613 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-010 document_id=terms-01 revision=2 status=conflict http=409
+2026-12-15 21:54:15,613 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 409 Conflict"
+2026-12-15 21:54:15,640 INFO docutrace.auth login ok identity=alder_finance_reader company=alder role=finance_reader
+2026-12-15 21:54:15,642 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:15,678 INFO docutrace.answers answer company=alder reader=alder_finance_reader status=conflicting_evidence citations=2
+2026-12-15 21:54:15,681 INFO httpx HTTP Request: POST http://testserver/answers "HTTP/1.1 200 OK"
+PASSED
+tests/test_answers.py::test_birch_only_sees_birch[birch_operations_reader] 2026-12-15 21:54:15,742 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:15,746 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:15,796 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-001 document_id=terms-01 revision=1 status=applied http=200
+2026-12-15 21:54:15,804 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:15,821 INFO docutrace.auth login ok identity=birch_feed company=birch role=feed
+2026-12-15 21:54:15,829 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:15,868 INFO docutrace.events ingest company=birch feed=birch_feed event_id=evt-001 document_id=terms-01 revision=1 status=applied http=200
+2026-12-15 21:54:15,868 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:15,921 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-002 document_id=terms-01 revision=3 status=applied http=200
+2026-12-15 21:54:15,921 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:15,971 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-003 document_id=terms-01 revision=2 status=stale http=200
+2026-12-15 21:54:15,971 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:16,006 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-002 document_id=terms-01 revision=3 status=retry http=200
+2026-12-15 21:54:16,006 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:16,051 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-004 document_id=terms-01 revision=2 status=duplicate_revision http=200
+2026-12-15 21:54:16,054 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:16,096 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-005 document_id=terms-02 revision=1 status=applied http=200
+2026-12-15 21:54:16,097 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:16,147 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-006 document_id=terms-03 revision=4 status=applied http=200
+2026-12-15 21:54:16,147 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:16,192 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-007 document_id=terms-03 revision=3 status=stale http=200
+2026-12-15 21:54:16,202 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:16,258 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-008 document_id=terms-04 revision=1 status=applied http=200
+2026-12-15 21:54:16,258 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:16,314 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-009 document_id=terms-05 revision=2 status=applied http=200
+2026-12-15 21:54:16,320 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:16,362 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-010 document_id=terms-01 revision=2 status=conflict http=409
+2026-12-15 21:54:16,362 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 409 Conflict"
+2026-12-15 21:54:16,386 INFO docutrace.auth login ok identity=birch_operations_reader company=birch role=operations_reader
+2026-12-15 21:54:16,389 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:16,418 INFO docutrace.answers answer company=birch reader=birch_operations_reader status=answered citations=1
+2026-12-15 21:54:16,421 INFO httpx HTTP Request: POST http://testserver/answers "HTTP/1.1 200 OK"
+PASSED
+tests/test_answers.py::test_birch_only_sees_birch[birch_finance_reader] 2026-12-15 21:54:16,472 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:16,472 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:16,521 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-001 document_id=terms-01 revision=1 status=applied http=200
+2026-12-15 21:54:16,521 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:16,543 INFO docutrace.auth login ok identity=birch_feed company=birch role=feed
+2026-12-15 21:54:16,543 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:16,592 INFO docutrace.events ingest company=birch feed=birch_feed event_id=evt-001 document_id=terms-01 revision=1 status=applied http=200
+2026-12-15 21:54:16,600 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:16,647 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-002 document_id=terms-01 revision=3 status=applied http=200
+2026-12-15 21:54:16,647 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:16,705 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-003 document_id=terms-01 revision=2 status=stale http=200
+2026-12-15 21:54:16,710 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:16,738 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-002 document_id=terms-01 revision=3 status=retry http=200
+2026-12-15 21:54:16,747 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:16,801 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-004 document_id=terms-01 revision=2 status=duplicate_revision http=200
+2026-12-15 21:54:16,803 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:16,853 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-005 document_id=terms-02 revision=1 status=applied http=200
+2026-12-15 21:54:16,855 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:16,910 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-006 document_id=terms-03 revision=4 status=applied http=200
+2026-12-15 21:54:16,917 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:16,959 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-007 document_id=terms-03 revision=3 status=stale http=200
+2026-12-15 21:54:16,959 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:17,017 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-008 document_id=terms-04 revision=1 status=applied http=200
+2026-12-15 21:54:17,020 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:17,066 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-009 document_id=terms-05 revision=2 status=applied http=200
+2026-12-15 21:54:17,068 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:17,103 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-010 document_id=terms-01 revision=2 status=conflict http=409
+2026-12-15 21:54:17,103 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 409 Conflict"
+2026-12-15 21:54:17,125 INFO docutrace.auth login ok identity=birch_finance_reader company=birch role=finance_reader
+2026-12-15 21:54:17,128 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:17,170 INFO docutrace.answers answer company=birch reader=birch_finance_reader status=answered citations=1
+2026-12-15 21:54:17,173 INFO httpx HTTP Request: POST http://testserver/answers "HTTP/1.1 200 OK"
+PASSED
+tests/test_answers.py::test_withdrawn_document_gives_no_evidence 2026-12-15 21:54:17,213 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:17,217 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:17,264 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-001 document_id=terms-01 revision=1 status=applied http=200
+2026-12-15 21:54:17,269 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:17,287 INFO docutrace.auth login ok identity=birch_feed company=birch role=feed
+2026-12-15 21:54:17,289 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:17,329 INFO docutrace.events ingest company=birch feed=birch_feed event_id=evt-001 document_id=terms-01 revision=1 status=applied http=200
+2026-12-15 21:54:17,329 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:17,371 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-002 document_id=terms-01 revision=3 status=applied http=200
+2026-12-15 21:54:17,375 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:17,411 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-003 document_id=terms-01 revision=2 status=stale http=200
+2026-12-15 21:54:17,411 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:17,433 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-002 document_id=terms-01 revision=3 status=retry http=200
+2026-12-15 21:54:17,433 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:17,476 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-004 document_id=terms-01 revision=2 status=duplicate_revision http=200
+2026-12-15 21:54:17,486 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:17,528 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-005 document_id=terms-02 revision=1 status=applied http=200
+2026-12-15 21:54:17,531 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:17,606 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-006 document_id=terms-03 revision=4 status=applied http=200
+2026-12-15 21:54:17,608 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:17,684 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-007 document_id=terms-03 revision=3 status=stale http=200
+2026-12-15 21:54:17,686 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:17,781 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-008 document_id=terms-04 revision=1 status=applied http=200
+2026-12-15 21:54:17,783 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:17,842 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-009 document_id=terms-05 revision=2 status=applied http=200
+2026-12-15 21:54:17,844 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:17,890 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-010 document_id=terms-01 revision=2 status=conflict http=409
+2026-12-15 21:54:17,893 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 409 Conflict"
+2026-12-15 21:54:17,923 INFO docutrace.auth login ok identity=alder_finance_reader company=alder role=finance_reader
+2026-12-15 21:54:17,927 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:17,963 INFO docutrace.answers answer company=alder reader=alder_finance_reader status=insufficient_evidence citations=0
+2026-12-15 21:54:17,967 INFO httpx HTTP Request: POST http://testserver/answers "HTTP/1.1 200 OK"
+PASSED
+tests/test_answers.py::test_text_that_is_not_a_terms_line_is_not_evidence 2026-12-15 21:54:18,008 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:18,014 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:18,072 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-001 document_id=terms-01 revision=1 status=applied http=200
+2026-12-15 21:54:18,076 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:18,091 INFO docutrace.auth login ok identity=birch_feed company=birch role=feed
+2026-12-15 21:54:18,091 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:18,145 INFO docutrace.events ingest company=birch feed=birch_feed event_id=evt-001 document_id=terms-01 revision=1 status=applied http=200
+2026-12-15 21:54:18,153 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:18,193 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-002 document_id=terms-01 revision=3 status=applied http=200
+2026-12-15 21:54:18,193 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:18,233 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-003 document_id=terms-01 revision=2 status=stale http=200
+2026-12-15 21:54:18,233 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:18,257 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-002 document_id=terms-01 revision=3 status=retry http=200
+2026-12-15 21:54:18,265 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:18,299 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-004 document_id=terms-01 revision=2 status=duplicate_revision http=200
+2026-12-15 21:54:18,299 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:18,328 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-005 document_id=terms-02 revision=1 status=applied http=200
+2026-12-15 21:54:18,328 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:18,377 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-006 document_id=terms-03 revision=4 status=applied http=200
+2026-12-15 21:54:18,377 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:18,418 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-007 document_id=terms-03 revision=3 status=stale http=200
+2026-12-15 21:54:18,420 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:18,468 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-008 document_id=terms-04 revision=1 status=applied http=200
+2026-12-15 21:54:18,469 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:18,521 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-009 document_id=terms-05 revision=2 status=applied http=200
+2026-12-15 21:54:18,521 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:18,553 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-010 document_id=terms-01 revision=2 status=conflict http=409
+2026-12-15 21:54:18,553 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 409 Conflict"
+2026-12-15 21:54:18,576 INFO docutrace.auth login ok identity=alder_finance_reader company=alder role=finance_reader
+2026-12-15 21:54:18,576 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:18,601 INFO docutrace.answers answer company=alder reader=alder_finance_reader status=insufficient_evidence citations=0
+2026-12-15 21:54:18,601 INFO httpx HTTP Request: POST http://testserver/answers "HTTP/1.1 200 OK"
+PASSED
+tests/test_answers.py::test_finance_only_evidence 2026-12-15 21:54:18,634 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:18,634 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:18,696 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-001 document_id=terms-01 revision=1 status=applied http=200
+2026-12-15 21:54:18,696 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:18,721 INFO docutrace.auth login ok identity=birch_feed company=birch role=feed
+2026-12-15 21:54:18,721 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:18,777 INFO docutrace.events ingest company=birch feed=birch_feed event_id=evt-001 document_id=terms-01 revision=1 status=applied http=200
+2026-12-15 21:54:18,777 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:18,823 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-002 document_id=terms-01 revision=3 status=applied http=200
+2026-12-15 21:54:18,823 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:18,877 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-003 document_id=terms-01 revision=2 status=stale http=200
+2026-12-15 21:54:18,883 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:18,915 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-002 document_id=terms-01 revision=3 status=retry http=200
+2026-12-15 21:54:18,915 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:18,956 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-004 document_id=terms-01 revision=2 status=duplicate_revision http=200
+2026-12-15 21:54:18,964 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:19,012 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-005 document_id=terms-02 revision=1 status=applied http=200
+2026-12-15 21:54:19,012 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:19,059 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-006 document_id=terms-03 revision=4 status=applied http=200
+2026-12-15 21:54:19,059 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:19,099 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-007 document_id=terms-03 revision=3 status=stale http=200
+2026-12-15 21:54:19,099 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:19,146 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-008 document_id=terms-04 revision=1 status=applied http=200
+2026-12-15 21:54:19,149 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:19,191 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-009 document_id=terms-05 revision=2 status=applied http=200
+2026-12-15 21:54:19,191 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:19,227 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-010 document_id=terms-01 revision=2 status=conflict http=409
+2026-12-15 21:54:19,227 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 409 Conflict"
+2026-12-15 21:54:19,250 INFO docutrace.auth login ok identity=alder_finance_reader company=alder role=finance_reader
+2026-12-15 21:54:19,252 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:19,285 INFO docutrace.answers answer company=alder reader=alder_finance_reader status=answered citations=1
+2026-12-15 21:54:19,286 INFO httpx HTTP Request: POST http://testserver/answers "HTTP/1.1 200 OK"
+PASSED
+tests/test_answers.py::test_hidden_evidence_looks_exactly_like_no_supplier 2026-12-15 21:54:19,342 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:19,344 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:19,394 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-001 document_id=terms-01 revision=1 status=applied http=200
+2026-12-15 21:54:19,394 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:19,418 INFO docutrace.auth login ok identity=birch_feed company=birch role=feed
+2026-12-15 21:54:19,418 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:19,467 INFO docutrace.events ingest company=birch feed=birch_feed event_id=evt-001 document_id=terms-01 revision=1 status=applied http=200
+2026-12-15 21:54:19,467 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:19,518 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-002 document_id=terms-01 revision=3 status=applied http=200
+2026-12-15 21:54:19,518 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:19,559 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-003 document_id=terms-01 revision=2 status=stale http=200
+2026-12-15 21:54:19,559 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:19,592 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-002 document_id=terms-01 revision=3 status=retry http=200
+2026-12-15 21:54:19,592 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:19,637 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-004 document_id=terms-01 revision=2 status=duplicate_revision http=200
+2026-12-15 21:54:19,637 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:19,680 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-005 document_id=terms-02 revision=1 status=applied http=200
+2026-12-15 21:54:19,680 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:19,742 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-006 document_id=terms-03 revision=4 status=applied http=200
+2026-12-15 21:54:19,742 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:19,790 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-007 document_id=terms-03 revision=3 status=stale http=200
+2026-12-15 21:54:19,792 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:19,842 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-008 document_id=terms-04 revision=1 status=applied http=200
+2026-12-15 21:54:19,842 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:19,883 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-009 document_id=terms-05 revision=2 status=applied http=200
+2026-12-15 21:54:19,891 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:19,930 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-010 document_id=terms-01 revision=2 status=conflict http=409
+2026-12-15 21:54:19,934 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 409 Conflict"
+2026-12-15 21:54:19,954 INFO docutrace.auth login ok identity=alder_operations_reader company=alder role=operations_reader
+2026-12-15 21:54:19,957 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:19,992 INFO docutrace.answers answer company=alder reader=alder_operations_reader status=insufficient_evidence citations=0
+2026-12-15 21:54:19,992 INFO httpx HTTP Request: POST http://testserver/answers "HTTP/1.1 200 OK"
+2026-12-15 21:54:20,023 INFO docutrace.answers answer company=alder reader=alder_operations_reader status=insufficient_evidence citations=0
+2026-12-15 21:54:20,023 INFO httpx HTTP Request: POST http://testserver/answers "HTTP/1.1 200 OK"
+2026-12-15 21:54:20,050 INFO docutrace.auth login ok identity=birch_finance_reader company=birch role=finance_reader
+2026-12-15 21:54:20,050 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:20,082 INFO docutrace.answers answer company=birch reader=birch_finance_reader status=insufficient_evidence citations=0
+2026-12-15 21:54:20,084 INFO httpx HTTP Request: POST http://testserver/answers "HTTP/1.1 200 OK"
+PASSED
+tests/test_answers.py::test_supplier_and_question_ignore_case_and_surrounding_whitespace 2026-12-15 21:54:20,127 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:20,127 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:20,185 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-001 document_id=terms-01 revision=1 status=applied http=200
+2026-12-15 21:54:20,185 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:20,204 INFO docutrace.auth login ok identity=birch_feed company=birch role=feed
+2026-12-15 21:54:20,204 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:20,266 INFO docutrace.events ingest company=birch feed=birch_feed event_id=evt-001 document_id=terms-01 revision=1 status=applied http=200
+2026-12-15 21:54:20,267 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:20,314 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-002 document_id=terms-01 revision=3 status=applied http=200
+2026-12-15 21:54:20,319 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:20,367 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-003 document_id=terms-01 revision=2 status=stale http=200
+2026-12-15 21:54:20,369 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:20,402 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-002 document_id=terms-01 revision=3 status=retry http=200
+2026-12-15 21:54:20,408 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:20,435 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-004 document_id=terms-01 revision=2 status=duplicate_revision http=200
+2026-12-15 21:54:20,451 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:20,503 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-005 document_id=terms-02 revision=1 status=applied http=200
+2026-12-15 21:54:20,503 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:20,550 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-006 document_id=terms-03 revision=4 status=applied http=200
+2026-12-15 21:54:20,550 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:20,601 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-007 document_id=terms-03 revision=3 status=stale http=200
+2026-12-15 21:54:20,601 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:20,658 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-008 document_id=terms-04 revision=1 status=applied http=200
+2026-12-15 21:54:20,658 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:20,714 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-009 document_id=terms-05 revision=2 status=applied http=200
+2026-12-15 21:54:20,718 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:20,814 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-010 document_id=terms-01 revision=2 status=conflict http=409
+2026-12-15 21:54:20,816 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 409 Conflict"
+2026-12-15 21:54:20,875 INFO docutrace.auth login ok identity=birch_operations_reader company=birch role=operations_reader
+2026-12-15 21:54:20,881 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:20,913 INFO docutrace.answers answer company=birch reader=birch_operations_reader status=answered citations=1
+2026-12-15 21:54:20,918 INFO httpx HTTP Request: POST http://testserver/answers "HTTP/1.1 200 OK"
+PASSED
+tests/test_answers.py::test_supplier_match_is_exact_not_partial 2026-12-15 21:54:20,967 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:20,974 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:21,022 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-001 document_id=terms-01 revision=1 status=applied http=200
+2026-12-15 21:54:21,022 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:21,045 INFO docutrace.auth login ok identity=birch_feed company=birch role=feed
+2026-12-15 21:54:21,045 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:21,094 INFO docutrace.events ingest company=birch feed=birch_feed event_id=evt-001 document_id=terms-01 revision=1 status=applied http=200
+2026-12-15 21:54:21,094 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:21,150 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-002 document_id=terms-01 revision=3 status=applied http=200
+2026-12-15 21:54:21,150 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:21,200 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-003 document_id=terms-01 revision=2 status=stale http=200
+2026-12-15 21:54:21,200 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:21,233 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-002 document_id=terms-01 revision=3 status=retry http=200
+2026-12-15 21:54:21,233 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:21,283 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-004 document_id=terms-01 revision=2 status=duplicate_revision http=200
+2026-12-15 21:54:21,288 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:21,331 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-005 document_id=terms-02 revision=1 status=applied http=200
+2026-12-15 21:54:21,331 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:21,380 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-006 document_id=terms-03 revision=4 status=applied http=200
+2026-12-15 21:54:21,380 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:21,425 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-007 document_id=terms-03 revision=3 status=stale http=200
+2026-12-15 21:54:21,425 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:21,468 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-008 document_id=terms-04 revision=1 status=applied http=200
+2026-12-15 21:54:21,468 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:21,518 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-009 document_id=terms-05 revision=2 status=applied http=200
+2026-12-15 21:54:21,518 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:21,551 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-010 document_id=terms-01 revision=2 status=conflict http=409
+2026-12-15 21:54:21,551 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 409 Conflict"
+2026-12-15 21:54:21,567 INFO docutrace.auth login ok identity=birch_operations_reader company=birch role=operations_reader
+2026-12-15 21:54:21,567 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:21,602 INFO docutrace.answers answer company=birch reader=birch_operations_reader status=insufficient_evidence citations=0
+2026-12-15 21:54:21,608 INFO httpx HTTP Request: POST http://testserver/answers "HTTP/1.1 200 OK"
+2026-12-15 21:54:21,640 INFO docutrace.answers answer company=birch reader=birch_operations_reader status=insufficient_evidence citations=0
+2026-12-15 21:54:21,640 INFO httpx HTTP Request: POST http://testserver/answers "HTTP/1.1 200 OK"
+PASSED
+tests/test_answers.py::test_out_of_scope_question_is_422 2026-12-15 21:54:21,687 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:21,687 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:21,739 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-001 document_id=terms-01 revision=1 status=applied http=200
+2026-12-15 21:54:21,745 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:21,770 INFO docutrace.auth login ok identity=birch_feed company=birch role=feed
+2026-12-15 21:54:21,772 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:21,829 INFO docutrace.events ingest company=birch feed=birch_feed event_id=evt-001 document_id=terms-01 revision=1 status=applied http=200
+2026-12-15 21:54:21,829 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:21,866 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-002 document_id=terms-01 revision=3 status=applied http=200
+2026-12-15 21:54:21,878 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:21,915 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-003 document_id=terms-01 revision=2 status=stale http=200
+2026-12-15 21:54:21,926 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:21,954 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-002 document_id=terms-01 revision=3 status=retry http=200
+2026-12-15 21:54:21,956 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:22,001 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-004 document_id=terms-01 revision=2 status=duplicate_revision http=200
+2026-12-15 21:54:22,001 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:22,050 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-005 document_id=terms-02 revision=1 status=applied http=200
+2026-12-15 21:54:22,051 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:22,099 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-006 document_id=terms-03 revision=4 status=applied http=200
+2026-12-15 21:54:22,099 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:22,145 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-007 document_id=terms-03 revision=3 status=stale http=200
+2026-12-15 21:54:22,145 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:22,207 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-008 document_id=terms-04 revision=1 status=applied http=200
+2026-12-15 21:54:22,207 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:22,245 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-009 document_id=terms-05 revision=2 status=applied http=200
+2026-12-15 21:54:22,255 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:22,296 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-010 document_id=terms-01 revision=2 status=conflict http=409
+2026-12-15 21:54:22,296 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 409 Conflict"
+2026-12-15 21:54:22,322 INFO docutrace.auth login ok identity=alder_finance_reader company=alder role=finance_reader
+2026-12-15 21:54:22,322 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:22,348 INFO httpx HTTP Request: POST http://testserver/answers "HTTP/1.1 422 Unprocessable Entity"
+PASSED
+tests/test_answers.py::test_only_exact_terms_lines_count[Payment terms: net 30 days.-True] 2026-12-15 21:54:22,404 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:22,406 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:22,459 INFO docutrace.events ingest company=alder feed=alder_feed event_id=e1 document_id=doc revision=1 status=applied http=200
+2026-12-15 21:54:22,464 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:22,492 INFO docutrace.auth login ok identity=alder_operations_reader company=alder role=operations_reader
+2026-12-15 21:54:22,495 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:22,532 INFO docutrace.answers answer company=alder reader=alder_operations_reader status=answered citations=1
+2026-12-15 21:54:22,532 INFO httpx HTTP Request: POST http://testserver/answers "HTTP/1.1 200 OK"
+PASSED
+tests/test_answers.py::test_only_exact_terms_lines_count[Payment terms: net 0 days.-False] 2026-12-15 21:54:22,578 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:22,586 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:22,642 INFO docutrace.events ingest company=alder feed=alder_feed event_id=e1 document_id=doc revision=1 status=applied http=200
+2026-12-15 21:54:22,645 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:22,667 INFO docutrace.auth login ok identity=alder_operations_reader company=alder role=operations_reader
+2026-12-15 21:54:22,668 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:22,701 INFO docutrace.answers answer company=alder reader=alder_operations_reader status=insufficient_evidence citations=0
+2026-12-15 21:54:22,701 INFO httpx HTTP Request: POST http://testserver/answers "HTTP/1.1 200 OK"
+PASSED
+tests/test_answers.py::test_only_exact_terms_lines_count[Payment terms: net -5 days.-False] 2026-12-15 21:54:22,755 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:22,756 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:22,805 INFO docutrace.events ingest company=alder feed=alder_feed event_id=e1 document_id=doc revision=1 status=applied http=200
+2026-12-15 21:54:22,812 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:22,838 INFO docutrace.auth login ok identity=alder_operations_reader company=alder role=operations_reader
+2026-12-15 21:54:22,840 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:22,870 INFO docutrace.answers answer company=alder reader=alder_operations_reader status=insufficient_evidence citations=0
+2026-12-15 21:54:22,870 INFO httpx HTTP Request: POST http://testserver/answers "HTTP/1.1 200 OK"
+PASSED
+tests/test_answers.py::test_only_exact_terms_lines_count[Payment terms: net 030 days.-False] 2026-12-15 21:54:22,931 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:22,932 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:22,986 INFO docutrace.events ingest company=alder feed=alder_feed event_id=e1 document_id=doc revision=1 status=applied http=200
+2026-12-15 21:54:22,988 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:23,015 INFO docutrace.auth login ok identity=alder_operations_reader company=alder role=operations_reader
+2026-12-15 21:54:23,015 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:23,051 INFO docutrace.answers answer company=alder reader=alder_operations_reader status=insufficient_evidence citations=0
+2026-12-15 21:54:23,051 INFO httpx HTTP Request: POST http://testserver/answers "HTTP/1.1 200 OK"
+PASSED
+tests/test_answers.py::test_only_exact_terms_lines_count[Payment terms: net 30 days-False] 2026-12-15 21:54:23,100 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:23,103 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:23,149 INFO docutrace.events ingest company=alder feed=alder_feed event_id=e1 document_id=doc revision=1 status=applied http=200
+2026-12-15 21:54:23,149 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:23,178 INFO docutrace.auth login ok identity=alder_operations_reader company=alder role=operations_reader
+2026-12-15 21:54:23,182 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:23,215 INFO docutrace.answers answer company=alder reader=alder_operations_reader status=insufficient_evidence citations=0
+2026-12-15 21:54:23,218 INFO httpx HTTP Request: POST http://testserver/answers "HTTP/1.1 200 OK"
+PASSED
+tests/test_answers.py::test_only_exact_terms_lines_count[payment terms: net 30 days.-False] 2026-12-15 21:54:23,267 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:23,267 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:23,324 INFO docutrace.events ingest company=alder feed=alder_feed event_id=e1 document_id=doc revision=1 status=applied http=200
+2026-12-15 21:54:23,324 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:23,366 INFO docutrace.auth login ok identity=alder_operations_reader company=alder role=operations_reader
+2026-12-15 21:54:23,368 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:23,402 INFO docutrace.answers answer company=alder reader=alder_operations_reader status=insufficient_evidence citations=0
+2026-12-15 21:54:23,402 INFO httpx HTTP Request: POST http://testserver/answers "HTTP/1.1 200 OK"
+PASSED
+tests/test_answers.py::test_only_exact_terms_lines_count[Payment terms: net thirty days.-False] 2026-12-15 21:54:23,460 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:23,462 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:23,510 INFO docutrace.events ingest company=alder feed=alder_feed event_id=e1 document_id=doc revision=1 status=applied http=200
+2026-12-15 21:54:23,515 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:23,531 INFO docutrace.auth login ok identity=alder_operations_reader company=alder role=operations_reader
+2026-12-15 21:54:23,531 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:23,563 INFO docutrace.answers answer company=alder reader=alder_operations_reader status=insufficient_evidence citations=0
+2026-12-15 21:54:23,563 INFO httpx HTTP Request: POST http://testserver/answers "HTTP/1.1 200 OK"
+PASSED
+tests/test_answers.py::test_only_exact_terms_lines_count[Note. Payment terms: net 30 days.-False] 2026-12-15 21:54:23,619 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:23,621 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:23,674 INFO docutrace.events ingest company=alder feed=alder_feed event_id=e1 document_id=doc revision=1 status=applied http=200
+2026-12-15 21:54:23,674 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:23,692 INFO docutrace.auth login ok identity=alder_operations_reader company=alder role=operations_reader
+2026-12-15 21:54:23,700 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:23,735 INFO docutrace.answers answer company=alder reader=alder_operations_reader status=insufficient_evidence citations=0
+2026-12-15 21:54:23,742 INFO httpx HTTP Request: POST http://testserver/answers "HTTP/1.1 200 OK"
+PASSED
+tests/test_answers.py::test_only_exact_terms_lines_count[Payment terms: net 30 days. Subject to review.-False] 2026-12-15 21:54:23,862 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:23,866 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:23,936 INFO docutrace.events ingest company=alder feed=alder_feed event_id=e1 document_id=doc revision=1 status=applied http=200
+2026-12-15 21:54:23,939 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:23,961 INFO docutrace.auth login ok identity=alder_operations_reader company=alder role=operations_reader
+2026-12-15 21:54:23,964 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:23,996 INFO docutrace.answers answer company=alder reader=alder_operations_reader status=insufficient_evidence citations=0
+2026-12-15 21:54:23,996 INFO httpx HTTP Request: POST http://testserver/answers "HTTP/1.1 200 OK"
+PASSED
+tests/test_answers.py::test_windows_line_endings_still_match 2026-12-15 21:54:24,037 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:24,049 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:24,099 INFO docutrace.events ingest company=alder feed=alder_feed event_id=e1 document_id=doc revision=1 status=applied http=200
+2026-12-15 21:54:24,103 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:24,119 INFO docutrace.auth login ok identity=alder_operations_reader company=alder role=operations_reader
+2026-12-15 21:54:24,128 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:24,160 INFO docutrace.answers answer company=alder reader=alder_operations_reader status=answered citations=1
+2026-12-15 21:54:24,160 INFO httpx HTTP Request: POST http://testserver/answers "HTTP/1.1 200 OK"
+PASSED
+tests/test_answers.py::test_two_lines_in_one_document_that_disagree_conflict 2026-12-15 21:54:24,214 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:24,217 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:24,273 INFO docutrace.events ingest company=alder feed=alder_feed event_id=e1 document_id=doc revision=1 status=applied http=200
+2026-12-15 21:54:24,273 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:24,298 INFO docutrace.auth login ok identity=alder_operations_reader company=alder role=operations_reader
+2026-12-15 21:54:24,300 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:24,321 INFO docutrace.answers answer company=alder reader=alder_operations_reader status=conflicting_evidence citations=2
+2026-12-15 21:54:24,329 INFO httpx HTTP Request: POST http://testserver/answers "HTTP/1.1 200 OK"
+PASSED
+tests/test_answers.py::test_agreeing_documents_cite_all_of_them 2026-12-15 21:54:24,367 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:24,367 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:24,448 INFO docutrace.events ingest company=alder feed=alder_feed event_id=e1 document_id=doc-a revision=1 status=applied http=200
+2026-12-15 21:54:24,449 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:24,504 INFO docutrace.events ingest company=alder feed=alder_feed event_id=e2 document_id=doc-b revision=4 status=applied http=200
+2026-12-15 21:54:24,506 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:24,524 INFO docutrace.auth login ok identity=alder_operations_reader company=alder role=operations_reader
+2026-12-15 21:54:24,528 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:24,569 INFO docutrace.answers answer company=alder reader=alder_operations_reader status=answered citations=2
+2026-12-15 21:54:24,569 INFO httpx HTTP Request: POST http://testserver/answers "HTTP/1.1 200 OK"
+PASSED
+tests/test_answers.py::test_newer_revision_without_terms_removes_old_terms 2026-12-15 21:54:24,618 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:24,618 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:24,668 INFO docutrace.events ingest company=alder feed=alder_feed event_id=e1 document_id=doc revision=1 status=applied http=200
+2026-12-15 21:54:24,668 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:24,719 INFO docutrace.events ingest company=alder feed=alder_feed event_id=e2 document_id=doc revision=2 status=applied http=200
+2026-12-15 21:54:24,721 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:24,735 INFO docutrace.auth login ok identity=alder_operations_reader company=alder role=operations_reader
+2026-12-15 21:54:24,744 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:24,777 INFO docutrace.answers answer company=alder reader=alder_operations_reader status=insufficient_evidence citations=0
+2026-12-15 21:54:24,777 INFO httpx HTTP Request: POST http://testserver/answers "HTTP/1.1 200 OK"
+PASSED
+tests/test_answers.py::test_restored_document_uses_restored_revision 2026-12-15 21:54:24,826 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:24,829 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:24,887 INFO docutrace.events ingest company=alder feed=alder_feed event_id=e1 document_id=doc revision=1 status=applied http=200
+2026-12-15 21:54:24,887 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:24,927 INFO docutrace.events ingest company=alder feed=alder_feed event_id=e2 document_id=doc revision=2 status=applied http=200
+2026-12-15 21:54:24,927 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:24,962 INFO docutrace.auth login ok identity=alder_operations_reader company=alder role=operations_reader
+2026-12-15 21:54:24,964 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:25,000 INFO docutrace.answers answer company=alder reader=alder_operations_reader status=insufficient_evidence citations=0
+2026-12-15 21:54:25,002 INFO httpx HTTP Request: POST http://testserver/answers "HTTP/1.1 200 OK"
+2026-12-15 21:54:25,050 INFO docutrace.events ingest company=alder feed=alder_feed event_id=e3 document_id=doc revision=3 status=applied http=200
+2026-12-15 21:54:25,053 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:25,088 INFO docutrace.answers answer company=alder reader=alder_operations_reader status=answered citations=1
+2026-12-15 21:54:25,088 INFO httpx HTTP Request: POST http://testserver/answers "HTTP/1.1 200 OK"
+PASSED
+tests/test_answers.py::test_feed_cannot_read_answers 2026-12-15 21:54:25,138 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:25,138 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:25,159 INFO httpx HTTP Request: POST http://testserver/answers "HTTP/1.1 403 Forbidden"
+PASSED
+tests/test_answers.py::test_answers_require_a_token 2026-12-15 21:54:25,207 INFO httpx HTTP Request: POST http://testserver/answers "HTTP/1.1 401 Unauthorized"
+PASSED
+tests/test_answers.py::test_answer_request_rejects_unknown_fields 2026-12-15 21:54:25,248 INFO docutrace.auth login ok identity=alder_finance_reader company=alder role=finance_reader
+2026-12-15 21:54:25,248 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:25,269 INFO httpx HTTP Request: POST http://testserver/answers "HTTP/1.1 422 Unprocessable Entity"
+PASSED
+tests/test_answers.py::test_responses_and_logs_never_leak_other_company_or_restricted_text 2026-12-15 21:54:25,320 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:25,320 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:25,360 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-001 document_id=terms-01 revision=1 status=applied http=200
+2026-12-15 21:54:25,360 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:25,376 INFO docutrace.auth login ok identity=birch_feed company=birch role=feed
+2026-12-15 21:54:25,376 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:25,435 INFO docutrace.events ingest company=birch feed=birch_feed event_id=evt-001 document_id=terms-01 revision=1 status=applied http=200
+2026-12-15 21:54:25,435 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:25,482 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-002 document_id=terms-01 revision=3 status=applied http=200
+2026-12-15 21:54:25,482 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:25,533 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-003 document_id=terms-01 revision=2 status=stale http=200
+2026-12-15 21:54:25,546 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:25,571 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-002 document_id=terms-01 revision=3 status=retry http=200
+2026-12-15 21:54:25,580 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:25,617 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-004 document_id=terms-01 revision=2 status=duplicate_revision http=200
+2026-12-15 21:54:25,625 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:25,680 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-005 document_id=terms-02 revision=1 status=applied http=200
+2026-12-15 21:54:25,680 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:25,735 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-006 document_id=terms-03 revision=4 status=applied http=200
+2026-12-15 21:54:25,735 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:25,787 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-007 document_id=terms-03 revision=3 status=stale http=200
+2026-12-15 21:54:25,787 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:25,844 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-008 document_id=terms-04 revision=1 status=applied http=200
+2026-12-15 21:54:25,847 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:25,895 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-009 document_id=terms-05 revision=2 status=applied http=200
+2026-12-15 21:54:25,904 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:25,944 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-010 document_id=terms-01 revision=2 status=conflict http=409
+2026-12-15 21:54:25,944 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 409 Conflict"
+2026-12-15 21:54:25,969 INFO docutrace.auth login ok identity=alder_operations_reader company=alder role=operations_reader
+2026-12-15 21:54:25,975 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:26,004 INFO docutrace.answers answer company=alder reader=alder_operations_reader status=answered citations=1
+2026-12-15 21:54:26,004 INFO httpx HTTP Request: POST http://testserver/answers "HTTP/1.1 200 OK"
+2026-12-15 21:54:26,032 INFO docutrace.answers answer company=alder reader=alder_operations_reader status=insufficient_evidence citations=0
+2026-12-15 21:54:26,032 INFO httpx HTTP Request: POST http://testserver/answers "HTTP/1.1 200 OK"
+PASSED
+tests/test_concurrency.py::test_same_event_sent_simultaneously_is_applied_once 
+statuses: Counter({(200, 'retry'): 11, (200, 'applied'): 1})
+PASSED
+tests/test_concurrency.py::test_shuffled_revisions_keep_the_highest 
+statuses: Counter({'stale': 12, 'applied': 3}) 
+final state: {'current_revision': 15, 'withdrawn': False, 'supplier': 'Kite Bearings', 'visibility': 'operations', 'excerpt': 'Payment terms: net 15 days.'}
+PASSED
+tests/test_concurrency.py::test_same_revision_new_ids_same_content_one_applied_rest_duplicate 
+statuses: Counter({(200, 'duplicate_revision'): 9, (200, 'applied'): 1})
+PASSED
+tests/test_concurrency.py::test_same_revision_different_content_one_wins_rest_409 
+statuses: Counter({(409, 'conflict'): 9, (200, 'applied'): 1}) 
+final state: {'current_revision': 1, 'withdrawn': False, 'supplier': 'Kite Bearings', 'visibility': 'operations', 'excerpt': 'Payment terms: net 2 days.'}
+PASSED
+tests/test_concurrency.py::test_same_event_id_on_different_documents_one_wins_rest_409 
+statuses: Counter({(409, 'conflict'): 9, (200, 'applied'): 1})
+PASSED
+tests/test_events.py::test_higher_revision_withdrawal_then_stale_update 2026-12-15 21:54:27,034 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:27,034 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:27,098 INFO docutrace.events ingest company=alder feed=alder_feed event_id=e1 document_id=doc revision=4 status=applied http=200
+2026-12-15 21:54:27,102 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:27,223 INFO docutrace.events ingest company=alder feed=alder_feed event_id=e2 document_id=doc revision=3 status=stale http=200
+2026-12-15 21:54:27,225 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+final state: {'current_revision': 4, 'withdrawn': True, 'supplier': None, 'visibility': None, 'excerpt': None}
+PASSED
+tests/test_events.py::test_higher_upsert_restores_withdrawn_document 2026-12-15 21:54:27,309 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:27,314 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:27,354 INFO docutrace.events ingest company=alder feed=alder_feed event_id=e1 document_id=doc revision=1 status=applied http=200
+2026-12-15 21:54:27,359 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:27,406 INFO docutrace.events ingest company=alder feed=alder_feed event_id=e2 document_id=doc revision=2 status=applied http=200
+2026-12-15 21:54:27,406 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:27,466 INFO docutrace.events ingest company=alder feed=alder_feed event_id=e3 document_id=doc revision=3 status=applied http=200
+2026-12-15 21:54:27,466 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+PASSED
+tests/test_events.py::test_older_revision_is_recorded_as_stale_and_leaves_state 2026-12-15 21:54:27,526 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:27,529 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:27,580 INFO docutrace.events ingest company=alder feed=alder_feed event_id=e1 document_id=doc revision=5 status=applied http=200
+2026-12-15 21:54:27,580 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:27,644 INFO docutrace.events ingest company=alder feed=alder_feed event_id=e2 document_id=doc revision=2 status=stale http=200
+2026-12-15 21:54:27,645 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+PASSED
+tests/test_events.py::test_retry_with_reordered_keys_is_not_reapplied 2026-12-15 21:54:27,712 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:27,712 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:27,763 INFO docutrace.events ingest company=alder feed=alder_feed event_id=e1 document_id=doc revision=1 status=applied http=200
+2026-12-15 21:54:27,763 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:27,811 INFO docutrace.events ingest company=alder feed=alder_feed event_id=e2 document_id=doc revision=2 status=applied http=200
+2026-12-15 21:54:27,819 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:27,851 INFO docutrace.events ingest company=alder feed=alder_feed event_id=e1 document_id=doc revision=1 status=retry http=200
+2026-12-15 21:54:27,854 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+PASSED
+tests/test_events.py::test_same_event_id_with_changed_contents_is_409 2026-12-15 21:54:27,919 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:27,919 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:27,961 INFO docutrace.events ingest company=alder feed=alder_feed event_id=e1 document_id=doc revision=1 status=applied http=200
+2026-12-15 21:54:27,967 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:28,006 INFO docutrace.events ingest company=alder feed=alder_feed event_id=e1 document_id=doc revision=1 status=conflict http=409
+2026-12-15 21:54:28,008 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 409 Conflict"
+PASSED
+tests/test_events.py::test_new_event_id_same_revision_same_business_is_duplicate 2026-12-15 21:54:28,061 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:28,066 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:28,118 INFO docutrace.events ingest company=alder feed=alder_feed event_id=e1 document_id=doc revision=1 status=applied http=200
+2026-12-15 21:54:28,118 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:28,160 INFO docutrace.events ingest company=alder feed=alder_feed event_id=e2 document_id=doc revision=1 status=duplicate_revision http=200
+2026-12-15 21:54:28,160 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+PASSED
+tests/test_events.py::test_conflicting_revision_is_409_even_when_stale 2026-12-15 21:54:28,210 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:28,210 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:28,271 INFO docutrace.events ingest company=alder feed=alder_feed event_id=e1 document_id=doc revision=2 status=applied http=200
+2026-12-15 21:54:28,280 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:28,327 INFO docutrace.events ingest company=alder feed=alder_feed event_id=e2 document_id=doc revision=3 status=applied http=200
+2026-12-15 21:54:28,327 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:28,361 INFO docutrace.events ingest company=alder feed=alder_feed event_id=e3 document_id=doc revision=2 status=conflict http=409
+2026-12-15 21:54:28,361 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 409 Conflict"
+2026-12-15 21:54:28,422 INFO docutrace.events ingest company=alder feed=alder_feed event_id=e3 document_id=doc revision=2 status=conflict http=409
+2026-12-15 21:54:28,424 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 409 Conflict"
+PASSED
+tests/test_events.py::test_malformed_event_is_4xx_and_changes_nothing[bad0] 2026-12-15 21:54:28,477 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:28,484 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:28,509 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 422 Unprocessable Entity"
+PASSED
+tests/test_events.py::test_malformed_event_is_4xx_and_changes_nothing[bad1] 2026-12-15 21:54:28,566 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:28,574 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:28,599 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 422 Unprocessable Entity"
+PASSED
+tests/test_events.py::test_malformed_event_is_4xx_and_changes_nothing[bad2] 2026-12-15 21:54:28,660 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:28,662 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:28,687 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 422 Unprocessable Entity"
+PASSED
+tests/test_events.py::test_malformed_event_is_4xx_and_changes_nothing[bad3] 2026-12-15 21:54:28,748 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:28,748 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:28,775 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 422 Unprocessable Entity"
+PASSED
+tests/test_events.py::test_malformed_event_is_4xx_and_changes_nothing[bad4] 2026-12-15 21:54:28,835 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:28,835 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:28,851 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 422 Unprocessable Entity"
+PASSED
+tests/test_events.py::test_malformed_event_is_4xx_and_changes_nothing[bad5] 2026-12-15 21:54:28,919 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:28,919 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:28,951 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 422 Unprocessable Entity"
+PASSED
+tests/test_events.py::test_malformed_event_is_4xx_and_changes_nothing[bad6] 2026-12-15 21:54:29,007 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:29,010 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:29,028 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 422 Unprocessable Entity"
+PASSED
+tests/test_events.py::test_malformed_event_is_4xx_and_changes_nothing[bad7] 2026-12-15 21:54:29,095 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:29,101 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:29,127 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 422 Unprocessable Entity"
+PASSED
+tests/test_events.py::test_malformed_event_is_4xx_and_changes_nothing[bad8] 2026-12-15 21:54:29,173 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:29,173 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:29,210 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 422 Unprocessable Entity"
+PASSED
+tests/test_events.py::test_malformed_event_is_4xx_and_changes_nothing[bad9] 2026-12-15 21:54:29,262 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:29,262 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:29,288 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 422 Unprocessable Entity"
+PASSED
+tests/test_events.py::test_malformed_event_is_4xx_and_changes_nothing[bad10] 2026-12-15 21:54:29,337 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:29,343 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:29,366 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 422 Unprocessable Entity"
+PASSED
+tests/test_events.py::test_malformed_event_is_4xx_and_changes_nothing[bad11] 2026-12-15 21:54:29,428 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:29,428 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:29,459 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 422 Unprocessable Entity"
+PASSED
+tests/test_events.py::test_malformed_event_is_4xx_and_changes_nothing[bad12] 2026-12-15 21:54:29,511 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:29,517 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:29,543 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 422 Unprocessable Entity"
+PASSED
+tests/test_events.py::test_malformed_event_is_4xx_and_changes_nothing[bad13] 2026-12-15 21:54:29,600 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:29,600 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:29,636 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 422 Unprocessable Entity"
+PASSED
+tests/test_events.py::test_malformed_event_is_4xx_and_changes_nothing[bad14] 2026-12-15 21:54:29,702 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:29,707 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:29,734 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 422 Unprocessable Entity"
+PASSED
+tests/test_events.py::test_malformed_event_is_4xx_and_changes_nothing[bad15] 2026-12-15 21:54:29,791 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:29,791 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:29,814 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 422 Unprocessable Entity"
+PASSED
+tests/test_events.py::test_malformed_event_is_4xx_and_changes_nothing[bad16] 2026-12-15 21:54:29,863 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:29,863 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:29,895 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 422 Unprocessable Entity"
+PASSED
+tests/test_events.py::test_malformed_event_is_4xx_and_changes_nothing[not an object] 2026-12-15 21:54:29,944 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:29,946 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:29,962 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 422 Unprocessable Entity"
+PASSED
+tests/test_events.py::test_invalid_json_body_is_4xx 2026-12-15 21:54:30,030 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:30,032 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:30,044 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 422 Unprocessable Entity"
+PASSED
+tests/test_events.py::test_reader_cannot_ingest 2026-12-15 21:54:30,093 INFO docutrace.auth login ok identity=alder_operations_reader company=alder role=operations_reader
+2026-12-15 21:54:30,093 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:30,119 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 403 Forbidden"
+2026-12-15 21:54:30,143 INFO docutrace.auth login ok identity=alder_finance_reader company=alder role=finance_reader
+2026-12-15 21:54:30,144 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:30,161 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 403 Forbidden"
+PASSED
+tests/test_events.py::test_missing_or_bad_token_is_401 2026-12-15 21:54:30,226 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 401 Unauthorized"
+2026-12-15 21:54:30,242 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 401 Unauthorized"
+PASSED
+tests/test_events.py::test_token_signed_with_other_key_is_rejected 2026-12-15 21:54:30,277 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 401 Unauthorized"
+PASSED
+tests/test_events.py::test_deleted_credential_token_stops_working 2026-12-15 21:54:30,332 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:30,334 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:30,367 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 401 Unauthorized"
+PASSED
+tests/test_events.py::test_wrong_secret_login_is_401 2026-12-15 21:54:30,413 WARNING docutrace.auth login failed identity=alder_feed
+2026-12-15 21:54:30,413 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 401 Unauthorized"
+2026-12-15 21:54:30,432 WARNING docutrace.auth login failed identity=nobody
+2026-12-15 21:54:30,439 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 401 Unauthorized"
+PASSED
+tests/test_events.py::test_companies_with_same_ids_are_isolated 2026-12-15 21:54:30,578 INFO docutrace.auth login ok identity=alder_feed company=alder role=feed
+2026-12-15 21:54:30,582 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:30,640 INFO docutrace.events ingest company=alder feed=alder_feed event_id=evt-001 document_id=terms-01 revision=1 status=applied http=200
+2026-12-15 21:54:30,640 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:30,661 INFO docutrace.auth login ok identity=birch_feed company=birch role=feed
+2026-12-15 21:54:30,669 INFO httpx HTTP Request: POST http://testserver/auth/token "HTTP/1.1 200 OK"
+2026-12-15 21:54:30,718 INFO docutrace.events ingest company=birch feed=birch_feed event_id=evt-001 document_id=terms-01 revision=1 status=applied http=200
+2026-12-15 21:54:30,720 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+2026-12-15 21:54:30,750 INFO docutrace.events ingest company=birch feed=birch_feed event_id=evt-002 document_id=terms-01 revision=5 status=applied http=200
+2026-12-15 21:54:30,750 INFO httpx HTTP Request: POST http://testserver/events "HTTP/1.1 200 OK"
+PASSED
+tests/test_events.py::test_db_error_rolls_back_and_retry_succeeds PASSED
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 68 passed, 1 warning in 17.87s ========================
