@@ -1,0 +1,19 @@
+# Migration rehearsal 2026-12-15T16:26Z — Neon project late-shape-14640569
+[1] creating branch rehearsal-20261215-162607 from production (copy-on-write)
+    branch endpoint: ep-odd-sunset-bie4v7r4.c-5.ap-southeast-1.aws.neon.tech
+[2] before: schema=002_supplier_lookup_index counts={'events': 10, 'documents': 6, 'document_revisions': 9, 'credentials': 6}
+    sample answer (Kite Bearings, finance): conflicting_evidence
+    migrations on disk: ['001_init', '002_supplier_lookup_index', '003_events_document_index']
+[3] applied ['003_events_document_index'] in 3.66s
+[4] after:  schema=003_events_document_index counts={'events': 10, 'documents': 6, 'document_revisions': 9, 'credentials': 6}
+    new indexes: ['events_by_document']
+    PASS  row counts unchanged
+    PASS  sample answer unchanged
+    PASS  second run is a no-op
+[5] deleted branch rehearsal-20261215-162607
+
+# Production apply (after rehearsal passed)
+applied: 003_events_document_index
+# Branches after cleanup
+Name                            ID                        Current State  Created At
+[default] [current] production  br-delicate-mud-biu7iftx  ready          2026-12-15T13:09:08Z
