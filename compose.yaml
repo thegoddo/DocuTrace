@@ -1,0 +1,13 @@
+# Local development Postgres (works with `docker compose up -d` or `podman compose up -d`).
+# Credentials here are for a throwaway local container only.
+services:
+  postgres:
+    image: docker.io/library/postgres:17
+    environment:
+      POSTGRES_USER: docutrace
+      POSTGRES_PASSWORD: docutrace
+      POSTGRES_DB: docutrace
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./scripts/init-test-db.sql:/docker-entrypoint-initdb.d/init-test-db.sql:ro
