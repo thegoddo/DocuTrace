@@ -283,6 +283,8 @@ Actual statuses and final states from a run: [`docs/evidence/test-run.txt`](docs
 
 ## 8. CLI examples and offline fallback
 
+**Curl walkthrough:** [`https/`](https) has numbered curl + jq scripts that demonstrate every behaviour against the live service (or any `BASE_URL`): health, auth/RBAC, every `/events` status on one document, malformed input, every fixture answer, company isolation, simultaneous HTTP requests, and the fixture replay. Start with `bash https/01_health.sh`; see [`https/README.md`](https/README.md).
+
 ```bash
 # log in and ask with curl
 TOKEN=$(curl -s $URL/auth/token -H 'content-type: application/json' \
