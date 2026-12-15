@@ -22,6 +22,13 @@ bash https/01_health.sh
 
 The scripts that write data use a fresh `document_id`, `event_id` and supplier name per run (`demo-<timestamp>`), so they can be rerun any number of times and never change the fixture answers in `05`.
 
+To remove the demo rows afterwards (only document IDs shaped like `demo-<ts>`, `shared-<ts>`, `bad-<ts>`, `rbac-<ts>` or `race-[a-d]-<ts>` match; fixture documents never do):
+
+```bash
+uv run python -m scripts.cleanup_demo_rows         # dry run: counts only
+uv run python -m scripts.cleanup_demo_rows --yes   # delete, in one transaction
+```
+
 ## Settings
 
 | Variable | Default | Change it to |
