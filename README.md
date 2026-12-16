@@ -354,8 +354,11 @@ I used Claude Code during this take-home. It helped with:
 
 Design choices I made and checked:
 
-- <!-- TODO(author): fill in personally, e.g. row lock on documents vs advisory lock; storing every revision's hash; reading only current state -->
+- row lock on documents vs advisory lock
+- storing every revision's hash
+- reading only current state
 
 Behaviour I personally verified:
 
-- <!-- TODO(author): fill in personally, e.g. ran the fixture replay twice and compared statuses; asked every fixture question per role; read ingest.py line by line; injected the missing ON CONFLICT bug and watched the concurrency test fail -->
+- ran the replay twice, first time it write to db. Second time it returned retry.(included in video)
+- ask questions with different scenarios, it gave me intended results.
